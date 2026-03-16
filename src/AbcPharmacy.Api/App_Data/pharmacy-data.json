@@ -1,0 +1,44 @@
+{
+  "medicines": [
+    {
+      "id": "93335ca3-ba3c-4e2f-ba83-7d2de99af957",
+      "fullName": "Amoxicillin 500mg",
+      "notes": "Antibiotic capsules",
+      "expiryDate": "2026-04-10",
+      "quantity": 7,
+      "price": 12.50,
+      "brand": "PharmaCare",
+      "saleRecords": []
+    },
+    {
+      "id": "99f4f54a-1168-4278-921b-c831b0679fd6",
+      "fullName": "Paracetamol 650mg",
+      "notes": "Pain relief tablets",
+      "expiryDate": "2026-08-03",
+      "quantity": 45,
+      "price": 4.75,
+      "brand": "MediPlus",
+      "saleRecords": []
+    },
+    {
+      "id": "c00c0e87-ffb6-4b95-9d92-7c56f4711a54",
+      "fullName": "pranjal",
+      "notes": "ee",
+      "expiryDate": "2026-03-18",
+      "quantity": 11,
+      "price": 0,
+      "brand": "new",
+      "saleRecords": []
+    },
+    {
+      "id": "867d8c02-fbb0-475c-bf7f-ed4bcbc20286",
+      "fullName": "Vitamin C 1000mg",
+      "notes": "Immune support tablets",
+      "expiryDate": "2027-01-10",
+      "quantity": 18,
+      "price": 9.99,
+      "brand": "HealthFirst",
+      "saleRecords": []
+    }
+  ]
+}

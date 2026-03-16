@@ -1,0 +1,57 @@
+# ABC Pharmacy Project Introduction
+
+This file explains what was built, why it was built this way, how the layers work together, and where OOP and SOLID are used.
+
+## What Was Built
+
+The solution is a pharmacy inventory and sales tracking application with:
+
+- medicine listing
+- add medicine
+- sale recording
+- expiry and low-stock highlighting
+- medicine search
+- Swagger API documentation
+
+## Project Structure
+
+- `src/AbcPharmacy.Domain`: entities and repository contracts
+- `src/AbcPharmacy.Application`: DTOs, interfaces, and business workflows
+- `src/AbcPharmacy.Infrastructure`: EF Core, repositories, and JSON persistence
+- `src/AbcPharmacy.Api`: controllers, app startup, Swagger, and hosted SPA
+
+## Flow
+
+1. React UI loads from `src/AbcPharmacy.Api/wwwroot`.
+2. UI calls API endpoints in `MedicinesController` and `SalesController`.
+3. Controllers delegate to `MedicineService`.
+4. `MedicineService` coordinates domain rules and repositories.
+5. Repositories use EF Core through `PharmacyDbContext`.
+6. `JsonPharmacyStore` persists the current state to `App_Data/pharmacy-data.json`.
+
+## Where OOP Is Used
+
+- Encapsulation: `Medicine` and `SaleRecord` protect their state with private setters and methods like `RecordSale`.
+- Abstraction: interfaces such as `IMedicineRepository`, `ISaleRecordRepository`, and `IMedicineService`.
+- Inheritance: `Medicine` inherits from `AggregateRoot`, and `SaleRecord` inherits from `Entity`.
+- Polymorphism: application and API depend on interfaces, while infrastructure provides implementations.
+
+## Where SOLID Is Used
+
+- Single Responsibility: controllers handle HTTP, services handle workflows, repositories handle persistence.
+- Open/Closed: abstractions make it easy to add new behavior without rewriting existing layers.
+- Liskov Substitution: repository and service implementations can substitute their interfaces.
+- Interface Segregation: small focused interfaces avoid unrelated methods.
+- Dependency Inversion: controllers depend on `IMedicineService`, and services depend on repository interfaces.
+
+## Important Files
+
+- `src/AbcPharmacy.Api/Program.cs`: startup, DI, Swagger, static files, JSON seeding
+- `src/AbcPharmacy.Application/Services/MedicineService.cs`: core application use cases
+- `src/AbcPharmacy.Domain/Entities/Medicine.cs`: medicine rules and sale recording
+- `src/AbcPharmacy.Infrastructure/Persistence/JsonPharmacyStore.cs`: JSON load/save logic
+- `src/AbcPharmacy.Api/wwwroot/app.js`: SPA behavior
+
+## Why This Design
+
+This structure keeps business rules independent from UI and storage concerns. It also satisfies the requested clean architecture, repository pattern, DDD-style modeling, EF Core code-first approach, JSON persistence, React SPA, and Swagger support.

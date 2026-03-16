@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AbcPharmacy.Api/AbcPharmacy.Api.csproj" />
+    <Project Path="src/AbcPharmacy.Application/AbcPharmacy.Application.csproj" />
+    <Project Path="src/AbcPharmacy.Domain/AbcPharmacy.Domain.csproj" />
+    <Project Path="src/AbcPharmacy.Infrastructure/AbcPharmacy.Infrastructure.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,34 @@
+# Start App Readme
+
+Follow these steps from the project root: `E:\shj-task\ps`
+
+## Commands
+
+```powershell
+cd E:\shj-task\ps
+dotnet restore .\AbcPharmacyLegacy.sln --configfile .\NuGet.Config
+dotnet build .\AbcPharmacyLegacy.sln --configfile .\NuGet.Config
+dotnet run --project .\src\AbcPharmacy.Api\AbcPharmacy.Api.csproj --urls http://localhost:5056
+```
+
+## Open In Browser
+
+- App: `http://localhost:5056`
+- Swagger: `http://localhost:5056/swagger`
+
+## Why This Exact Sequence
+
+- `restore` downloads NuGet packages with the custom `NuGet.Config`
+- `build` confirms the solution compiles
+- `run --project ... --urls ...` starts the API on a fixed URL so it is easy to open
+
+## Common Reasons `dotnet run` May Seem To Fail
+
+- You are not in `E:\shj-task\ps`
+- Packages were not restored first
+- The app started on a different port
+- The browser could not load the React CDN scripts
+
+## Stop The App
+
+Press `Ctrl + C` in the terminal where the app is running.
